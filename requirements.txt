@@ -1,0 +1,12 @@
+pandas
+numpy
+scipy
+scikit-learn
+lightgbm
+matplotlib
+seaborn
+pyyaml
+jsonschema
+joblib
+pytest
+jupyter
