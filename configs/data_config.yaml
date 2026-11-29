@@ -1,0 +1,88 @@
+
+paths:
+
+  # Curated datasets
+  reports: data/curated/qa_reports_corrected.csv
+  labels: data/curated/label_manifest_corrected.csv
+  dataset_integrity: data/curated/dataset_integrity.json
+
+  # Original canonical dataset
+  synthetic_data: data/raw/ml_research_synthetic
+  canonical_data: data/raw/ml_research_synthetic/data/processed/final_merged_2640
+  original_reports: data/raw/ml_research_synthetic/data/processed/final_merged_2640/qa_reports.csv
+  execution_logs: data/raw/ml_research_synthetic/data/processed/final_merged_2640/execution_logs.jsonl
+  test_cases: data/raw/ml_research_synthetic/data/processed/final_merged_2640/test_cases.csv
+  test_steps: data/raw/ml_research_synthetic/data/processed/final_merged_2640/test_steps_2400v3.csv
+
+  # Real execution datasets
+  real_data: data/raw/real_executions
+  real_batch_02_logs: data/raw/real_executions/batch_02/real_execution_logs.jsonl
+  combined_logs: data/interim/combined_execution_logs.jsonl
+
+  # Candidate partitions
+  candidate_splits: data/splits/split_assignment_v3_candidate.csv
+
+  # Audit information
+  audit_reference: docs/audit_reference
+
+  # Schemas
+  execution_log_schema: data/schemas/execution_log_schema.json
+
+  # Intermediate outputs
+  validated_reports: data/interim/validated_reports.csv
+
+  validated_labels: data/interim/validated_labels.csv
+
+  validated_logs: data/interim/validated_logs.jsonl
+
+  validation_errors: data/interim/validation_errors.json
+
+  validation_summary: data/interim/validation_summary.json
+
+  evidence: data/interim/evidence_features.csv
+
+  # Processed outputs
+  master_dataset: data/processed/master_dataset.csv
+
+  train: data/processed/train.csv
+
+  validation: data/processed/validation.csv
+
+  test: data/processed/test.csv
+
+
+dataset:
+
+  id_column: report_id
+
+  execution_id_column: execution_id
+
+  test_case_id_column: test_case_id
+
+  # Actual label column names
+  target_column: final_adjudicated_label
+
+  manifest_target_column: final_label
+
+  split_target_column: final_adjudicated_label
+  group_column: closed_group_key
+  base_group_column: base_group_key
+  split_column: split
+
+  random_state: 42
+  train_size: 0.70
+  validation_size: 0.15
+  test_size: 0.15
+
+  allowed_labels:
+    - SUPPORTED
+    - INCORRECT
+    - SUSPICIOUS
+    - INSUFFICIENT_EVIDENCE
+
+
+readiness:
+
+  structural_validation_allowed: true
+  training_approved: false
+  split_approved: false

@@ -1,0 +1,164 @@
+
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+
+    "title": "Canonical QA Execution Event Schema",
+
+    "description": "Structural schema for canonical QA execution log events.",
+
+    "type": "object",
+
+    "required": [
+    "execution_id",
+    "test_case_id",
+    "run_id",
+    "event_timestamp",
+    "event_sequence",
+    "event_type",
+    "step_name",
+    "action",
+    "expected_result",
+    "observed_result",
+    "assertion_result",
+    "exception_type",
+    "exception_message",
+    "http_status_code",
+    "browser_console_errors",
+    "retry_count",
+    "duration_ms"
+],
+
+    "properties": {
+
+        "execution_id": {
+            "type": "string",
+            "minLength": 1
+        },
+
+        "test_case_id": {
+            "type": "string",
+            "minLength": 1
+        },
+
+        "run_id": {
+            "type": "string",
+            "minLength": 1
+        },
+
+        "event_timestamp": {
+            "type": "string"
+        },
+
+        "event_sequence": {
+            "type": "integer"
+        },
+
+        "event_type": {
+            "type": "string",
+            "enum": [
+                "TEST_START",
+                "ASSERTION",
+                "TEST_END",
+                "INFO",
+                "WARNING",
+                "EVIDENCE_GAP"
+            ]
+        },
+
+        "step_name": {
+            "type": "string"
+        },
+
+        "action": {
+            "type": "string"
+        },
+
+        "expected_result": {
+            "type": "string"
+        },
+
+        "observed_result": {
+            "type": "string"
+        },
+
+        "assertion_result": {
+            "type": [
+                "boolean",
+                "null"
+            ]
+        },
+
+        "exception_type": {
+            "type": "string"
+        },
+
+        "exception_message": {
+            "type": "string"
+        },
+
+        "http_status_code": {
+            "type": [
+                "integer",
+                "null"
+            ]
+        },
+
+        "browser_console_errors": {
+            "type": "array"
+        },
+
+        "retry_count": {
+            "type": "integer"
+        },
+
+        "duration_ms": {
+            "type": [
+                "number",
+                "null"
+            ]
+        },
+
+        "dataset_version": {
+            "type": "string"
+        },
+
+        "owner_execution_id": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+
+        "provenance": {
+            "type": "string"
+        },
+
+        "attempt_number": {
+            "type": [
+                "integer",
+                "null"
+            ]
+        },
+
+        "is_final_attempt": {
+            "type": "boolean"
+        },
+
+        "total_attempts": {
+            "type": "integer"
+        },
+
+        "step_number": {
+            "type": [
+                "integer",
+                "null"
+            ]
+        },
+
+        "gap_reason": {
+            "type": "string"
+        }
+    },
+
+    "additionalProperties": true
+}
