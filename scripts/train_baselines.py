@@ -464,9 +464,6 @@ def build_models(has_numerical):
 
     return models
 
-# --------------------------------------------------
-# 8. MODEL EVALUATION
-# --------------------------------------------------
 
 def evaluate_predictions(y_true, predictions):
 
