@@ -30,15 +30,10 @@ paths:
 
   # Intermediate outputs
   validated_reports: data/interim/validated_reports.csv
-
   validated_labels: data/interim/validated_labels.csv
-
   validated_logs: data/interim/validated_logs.jsonl
-
   validation_errors: data/interim/validation_errors.json
-
   validation_summary: data/interim/validation_summary.json
-
   evidence: data/interim/evidence_features.csv
 
   # Processed outputs

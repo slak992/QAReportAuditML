@@ -1,19 +1,88 @@
+
+# Python virtual environments
 .venv/
-.idea/
+.venv311/
+venv/
+env/
+
+# Python cache
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# PyCharm and IDE settings
+.idea/
+.vscode/
+
+# macOS system files
 .DS_Store
-.ipynb_checkpoints/
-.venv311/
 
+# Environment variables and credentials
 .env
-*.log
+.env.*
+!.env.example
+*.pem
+*.key
 
-artifacts/models/
-artifacts/vectorizers/
-artifacts/preprocessors/
+# Datasets and execution evidence
+/data/
 
-data/raw/
-data/interim/
-data/processed/
+# Preserve dataset schemas
+!/data/
+/data/*
+!/data/schemas/
+!/data/schemas/**
+
+# Trained models and model artifacts
+/models/
+/artifacts/
+/checkpoints/
+
+# Generated model files
+*.joblib
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+*.pth
+*.pt
+*.safetensors
+*.ckpt
+*.onnx
+
+# Generated research results
+/results/
+/figures/
+/outputs/
+/logs/
+
+# Generated archives
+*.zip
+*.tar
+*.tar.gz
+
+# Temporary files
+*.tmp
+*.bak
+
+# Python build artifacts
+build/
+dist/
+*.egg-info/
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# LaTeX temporary files
+*.aux
+*.bbl
+*.blg
+*.toc
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk

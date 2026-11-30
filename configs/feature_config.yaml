@@ -1,0 +1,150 @@
+target_column: final_adjudicated_label
+
+identifier_columns:
+  - report_id
+  - execution_id
+  - test_case_id
+
+report_features:
+
+  text:
+    - test_description
+    - expected_result
+    - reported_summary
+    - reported_error_message
+
+  categorical:
+    - reported_status
+
+evidence_features:
+
+  numerical:
+    - log_event_count
+    - test_start_count
+    - terminal_event_count
+    - total_assertions
+    - passed_assertions
+    - failed_assertions
+    - unknown_assertions
+    - assertion_pass_rate
+    - warning_event_count
+    - exception_event_count
+    - unique_exception_type_count
+    - http_status_observation_count
+    - http_client_error_count
+    - http_server_error_count
+    - browser_console_error_observation_count
+    - max_observed_retry_count
+    - terminal_duration_ms
+
+redundant_features:
+  - has_start_event
+  - test_end_count
+  - has_terminal_event
+  - has_end_event
+  - assertion_event_count
+  - assertion_failure_rate
+  - has_failed_assertion
+  - has_retry
+  - has_exception
+  - has_browser_console_error
+
+grouping_columns:
+  - test_case_id
+  - template_family_id
+  - execution_family_id
+  - compatibility_group_id
+  - comparison_execution_ids
+
+audit_only_columns:
+  - data_origin
+  - source_dataset
+  - evidence_source
+  - dataset_version
+  - scenario_id
+  - scenario_family
+  - template_family_id
+  - execution_family_id
+  - compatibility_group_id
+  - execution_batch_id
+  - record_generation_version
+  - test_automation_version
+  - training_eligible
+  - review_tier
+  - review_status
+  - review_reason
+  - review_required
+  - adjudication_confidence
+  - original_ground_truth_label
+  - label_changed
+  - correction_applied
+  - approval_provenance
+  - correction_source_commit
+  - pre_correction_label
+  - pre_sync_repair_label
+  - pre_policy_reversal_label
+  - sync_repair_basis
+  - policy_reversal_basis
+
+hold_features:
+  - actual_execution_status
+  - actual_result
+  - tester_comment
+  - evidence_completeness
+  - final_result_availability
+  - factual_contradiction_flag
+  - coverage_gap_flag
+  - anomaly_resolution_status
+  - root_cause_confidence
+  - failure_category
+  - cause_disclosed_in_report
+  - cross_browser_mismatch
+  - cross_viewport_mismatch
+  - same_config_flaky
+  - evidence_gap_count
+  - has_evidence_gap_event
+  - missing_owner_ratio
+  - missing_provenance_ratio
+  - terminal_observed_result
+  - reported_total_attempts
+  - observed_attempt_number_count
+  - final_attempt_event_count
+  - attempt_metadata_available
+
+feature_policy:
+  allow_unlisted_predictors: false
+  status: candidate
+  training_approved: false
+textual_evidence_features:
+
+  primary:
+    - primary_execution_evidence_text
+
+  related:
+    - related_execution_evidence_text
+
+
+scenario_evidence_features:
+
+  numerical:
+    - related_execution_count
+    - scenario_total_assertions
+    - scenario_failed_assertions
+    - scenario_assertion_pass_rate
+    - scenario_passed_execution_count
+    - scenario_failed_execution_count
+    - scenario_unknown_execution_count
+    - scenario_mixed_outcomes
+    - scenario_exception_count
+scenario_audit_only_columns:
+  - referenced_execution_count
+  - missing_related_execution_count
+  - unresolved_related_execution_count
+  - scenario_evidence_available
+  - scenario_execution_count
+preprocessing:
+  near_duplicate_threshold: 0.95
+  random_state: 42
+  train_size: 0.70
+  validation_size: 0.15
+  test_size: 0.15

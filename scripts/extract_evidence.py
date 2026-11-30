@@ -20,34 +20,25 @@ from src.evidence.evidence_extractor import (
 logger = get_logger(__name__)
 
 
-def main():
-
+def extract_evidence():
     config = load_config(
         "configs/data_config.yaml"
     )
     paths = config["paths"]
 
-    
-    # STEP 1: LOAD QA REPORTS
-   
-
+    # STEP 1: Load QA Reports execution logs
     reports = load_reports(
         paths["validated_reports"]
     )
-
-    
-    # STEP 2: LOAD EXECUTION LOGS
-
     canonical_logs = load_execution_logs(
         paths["validated_logs"]
     )
-
     real_logs = load_execution_logs(
         paths["real_batch_02_logs"]
     )
 
     
-    # STEP 3: VALIDATE BOTH SOURCES
+    # STEP 2: VALIDATE BOTH SOURCES
 
     schema_path = paths[
         "execution_log_schema"
@@ -70,25 +61,19 @@ def main():
         )
 
     
-    # STEP 4: CHECK EXECUTION OVERLAP
-    
+    # STEP 3: As we are reffering to real data and synthetic data, checking for any overlap here
 
     canonical_ids = {
-
         event["execution_id"]
 
         for event in canonical_logs
     }
-
     real_ids = {
-
         event["execution_id"]
 
         for event in real_logs
     }
-
     overlap = canonical_ids & real_ids
-
     if overlap:
 
         raise ValueError(
@@ -99,78 +84,61 @@ def main():
         )
 
     
-    # STEP 5: VERIFY REAL EVIDENCE MATCHING
+    # STEP 4: verifying the evidence log and matching them
     
 
     report_pairs = set(
-
         zip(
             reports["execution_id"],
             reports["test_case_id"]
         )
 
     )
-
     real_pairs = {
-
         (
             event["execution_id"],
             event["test_case_id"]
         )
-
         for event in real_logs
     }
-
     unmatched_pairs = real_pairs - report_pairs
-
     if unmatched_pairs:
-
         raise ValueError(
 
             f"Found {len(unmatched_pairs)} real "
             "execution/test-case pairs without "
             "matching curated reports"
-
         )
 
     
-    # STEP 6: COMBINE EXECUTION LOGS
-    
+    # STEP 5: combine both execution reports and logs
 
     combined_logs = (
         canonical_logs + real_logs
     )
-
     logger.info(
         "Canonical events: %s",
         len(canonical_logs)
     )
-
     logger.info(
         "Real execution events: %s",
         len(real_logs)
     )
-
     logger.info(
         "Combined events: %s",
         len(combined_logs)
     )
 
-    
-    # STEP 7: SAVE COMBINED LOGS
-    
+    # STEP 6: save the combined logs
 
     combined_path = Path(
         paths["combined_logs"]
     )
-
     combined_path.parent.mkdir(
         parents=True,
         exist_ok=True
     )
-
-    with combined_path.open(
-        "w",
+    with combined_path.open("w",
         encoding="utf-8"
     ) as file:
 
@@ -184,99 +152,75 @@ def main():
             )
 
     
-    # STEP 8: EXTRACT EVIDENCE FEATURES
-    
+    # STEP 8: extract feature evidences and tracking the evidence source
 
     evidence = extract_evidence_features(
         reports,
         combined_logs
     )
-
-    
-    # STEP 9: TRACK EVIDENCE SOURCE
-    
-
     def identify_source(row):
 
         if not row["direct_evidence_available"]:
             return "unresolved"
-
         execution_id = row["execution_id"]
-
         if execution_id in canonical_ids:
             return "canonical"
-
         if execution_id in real_ids:
             return "real_batch_02"
-
         return "unresolved"
-
     evidence["evidence_source"] = evidence.apply(
         identify_source,
         axis=1
     )
 
     
-    # STEP 10: SAVE EVIDENCE FEATURES
-    
+    # STEP 9: save the extracted evidence
 
     output_path = Path(
         paths["evidence"]
     )
-
     output_path.parent.mkdir(
         parents=True,
         exist_ok=True
     )
-
     evidence.to_csv(
         output_path,
         index=False
     )
 
     
-    # STEP 11: GENERATE SUMMARY
-    
+    # STEP 10: GENERATE SUMMARY
 
-    available = evidence[
-        "direct_evidence_available"
-    ].astype(bool)
+    available = evidence["direct_evidence_available"].astype(bool)
 
     summary = {
-
         "total_reports":
             len(reports),
-
         "canonical_events":
             len(canonical_logs),
 
         "additional_real_events":
             len(real_logs),
-
         "total_execution_events":
             len(combined_logs),
 
         "unique_loaded_executions":
             len(canonical_ids | real_ids),
-
         "overlapping_execution_ids":
             len(overlap),
 
         "unmatched_real_execution_pairs":
             len(unmatched_pairs),
-
         "canonical_schema_errors":
             len(canonical_errors),
 
         "real_schema_errors":
             len(real_errors),
-
         "evidence_rows":
             len(evidence),
 
         "evidence_columns":
             len(evidence.columns),
-
         "reports_with_loaded_direct_evidence":
             int(available.sum()),
 
@@ -287,12 +231,10 @@ def main():
             int(
                 evidence["has_failed_assertion"].sum()
             ),
-
         "reports_with_terminal_events":
             int(
                 evidence["has_terminal_event"].sum()
             ),
-
         "reports_with_multiple_terminal_events":
             int(
                 evidence["multiple_terminal_events"].sum()
@@ -361,4 +303,4 @@ def main():
 
 if __name__ == "__main__":
 
-    main()
+    extract_evidence()

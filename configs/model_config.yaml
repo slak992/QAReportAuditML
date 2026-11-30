@@ -1,0 +1,72 @@
+dataset_root: data/processed/v4_candidate
+
+results_root: results/baseline
+
+models_root: models/baselines
+
+target_column: final_adjudicated_label
+
+classes:
+  - SUPPORTED
+  - INCORRECT
+  - SUSPICIOUS
+  - INSUFFICIENT_EVIDENCE
+
+random_state: 42
+
+n_jobs: 1
+
+selection_metric: macro_f1
+
+populations:
+  P1_full:
+    review_tiers: []
+
+  P2_higher_confidence:
+    review_tiers:
+      - independently_confirmed
+      - second_opinion_corroborated
+
+text:
+  report_columns:
+    - test_description
+    - expected_result
+    - reported_summary
+    - reported_error_message
+
+  categorical_columns:
+    - reported_status
+
+  evidence_columns:
+    - primary_execution_evidence_text
+    - related_execution_evidence_text
+
+  representations:
+    - T1_word_unigram
+    - T2_word_bigram
+    - T3_character
+    - T4_word_character
+
+  min_df: 1
+  word_max_features: 15000
+  char_max_features: 20000
+
+logistic_regression:
+  C: 1.0
+  max_iter: 2000
+
+linear_svm:
+  C: 1.0
+  max_iter: 5000
+
+naive_bayes:
+  alpha: 1.0
+
+random_forest:
+  n_estimators: 150
+  max_depth: 20
+
+lightgbm:
+  n_estimators: 150
+  learning_rate: 0.05
+  num_leaves: 31
